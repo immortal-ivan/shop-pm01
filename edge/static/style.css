@@ -1,0 +1,51 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  color: #222;
+}
+
+h1 { font-size: 1.6rem; }
+
+.toolbar {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+input[type="number"] {
+  width: 5rem;
+  padding: 0.3rem;
+}
+
+button {
+  padding: 0.35rem 0.8rem;
+  cursor: pointer;
+}
+
+.meta {
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: #555;
+  margin-bottom: 0.75rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+th { background: #f4f4f4; }
+
+#message {
+  margin-top: 1rem;
+  font-weight: 600;
+}

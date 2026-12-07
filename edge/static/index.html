@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Мини-магазин</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>Мини-магазин</h1>
+
+  <div class="toolbar">
+    <label>Категория
+      <input type="number" id="category" min="1" max="50" value="1">
+    </label>
+    <button id="load">Показать товары</button>
+  </div>
+
+  <div class="meta" id="meta"></div>
+
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Название</th><th>Цена</th><th>На складе</th><th></th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <div id="message"></div>
+
+  <script>
+    const rows = document.getElementById('rows');
+    const meta = document.getElementById('meta');
+    const message = document.getElementById('message');
+
+    function showMeta(res) {
+      meta.textContent =
+        `X-Cache-Status: ${res.headers.get('X-Cache-Status') || '—'}, ` +
+        `X-Cache: ${res.headers.get('X-Cache') || '—'}, ` +
+        `X-Instance: ${res.headers.get('X-Instance') || '—'}`;
+    }
+
+    async function loadProducts() {
+      const cat = document.getElementById('category').value;
+      const res = await fetch(`/products?category_id=${cat}`);
+      showMeta(res);
+      const items = await res.json();
+      rows.innerHTML = '';
+      for (const p of items) {
+        const tr = document.createElement('tr');
+        tr.innerHTML =
+          `<td>${p.id}</td><td>${p.name}</td><td>${p.price}</td><td>${p.stock}</td>` +
+          `<td><button>Купить</button></td>`;
+        tr.querySelector('button').onclick = () => buy(p.id);
+        rows.appendChild(tr);
+      }
+    }
+
+    async function buy(productId) {
+      const res = await fetch('/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ product_id: productId, quantity: 1 }),
+      });
+      const data = await res.json();
+      message.textContent = res.ok
+        ? `Заказ ${data.id}: ${data.status}`
+        : `Ошибка ${res.status}`;
+    }
+
+    document.getElementById('load').onclick = loadProducts;
+  </script>
+</body>
+</html>
